@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học 5 từ tiếng Anh</title>
+  <style>
+    :root {
+      --ink: #26316b;
+      --cream: #fffaf1;
+      --yellow: #ffd85a;
+      --pink: #ff7aa8;
+      --blue: #57c7dc;
+      --green: #78cf91;
+      --purple: #9a82dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      color: var(--ink);
+      background: #dff5ff;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 0 96px;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 8px, transparent 9px),
+        radial-gradient(circle at 88% 12%, rgba(255,255,255,.8) 0 5px, transparent 6px),
+        linear-gradient(180deg, #bfeeff 0 68%, #79d991 68% 100%);
+    }
+
+    .cloud {
+      position: absolute;
+      width: 150px;
+      height: 42px;
+      border-radius: 40px;
+      background: rgba(255,255,255,.82);
+      filter: blur(.2px);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      bottom: 12px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .cloud::before {
+      width: 65px;
+      height: 65px;
+      left: 24px;
+    }
+
+    .cloud::after {
+      width: 48px;
+      height: 48px;
+      right: 22px;
+    }
+
+    .cloud.one {
+      left: 5%;
+      top: 9%;
+      transform: scale(.8);
+    }
+
+    .cloud.two {
+      right: 6%;
+      top: 19%;
+      transform: scale(.55);
+    }
+
+    .slide {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 980px);
+      height: min(82vh, 620px);
+      min-height: 480px;
+      display: none;
+      border: 10px solid #fff;
+      border-radius: 38px;
+      background: var(--cream);
+      box-shadow: 0 18px 0 rgba(74, 111, 139, .18), 0 28px 60px rgba(44, 77, 112, .22);
+      overflow: auto;
+    }
+
+    .slide.active {
+      display: grid;
+      animation: popIn .55s cubic-bezier(.2,.9,.25,1.2);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cover {
+      place-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 18% 28%, #fff 0 7px, transparent 8px),
+        radial-gradient(circle at 82% 24%, #fff 0 5px, transparent 6px),
+        linear-gradient(145deg, #fff5bb, #ffd6e5);
+    }
+
+    .cover h1 {
+      margin: 8px 0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1;
+      color: #ef6a91;
+      text-shadow: 4px 5px 0 #fff;
+    }
+
+    .cover h2 {
+      margin: 10px 0 22px;
+      font-size: clamp(24px, 4vw, 42px);
+      color: #5969c7;
+    }
+
+    .start-btn,
+    .listen-btn,
+    .option,
+    .nav-btn,
+    .again-btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 900;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .start-btn,
+    .again-btn {
+      padding: 16px 30px;
+      border-radius: 22px;
+      background: var(--green);
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 8px 0 #4da66a;
+    }
+
+    .start-btn:active,
+    .again-btn:active,
+    .listen-btn:active,
+    .nav-btn:active,
+    .option:active {
+      transform: translateY(5px);
+      box-shadow: none;
+    }
+
+    .word-slide {
+      grid-template-columns: 46% 54%;
+    }
+
+    .picture-panel {
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+    }
+
+    .picture {
+      display: grid;
+      place-items: center;
+      width: 68%;
+      aspect-ratio: 1;
+      border: 12px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 12px 0 rgba(38,49,107,.12);
+      font-size: clamp(90px, 12vw, 150px);
+      line-height: 1;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .word-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 50px;
+    }
+
+    .tag {
+      padding: 7px 15px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .english-word {
+      margin: 12px 0 4px;
+      font-size: clamp(54px, 8vw, 92px);
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .meaning {
+      margin: 8px 0 22px;
+      color: #68709a;
+      font-size: clamp(22px, 3vw, 34px);
+    }
+
+    .listen-btn {
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: #fff;
+      color: var(--ink);
+      border: 4px solid var(--accent);
+      box-shadow: 0 6px 0 var(--accent);
+      font-size: 20px;
+    }
+
+    .sentence {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #f4f1ff;
+      font-size: clamp(17px, 2vw, 23px);
+    }
+
+    .quiz {
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, #fff3a8, #fff 60%, #d9f5ff);
+    }
+
+    .quiz-inner {
+      width: 90%;
+    }
+
+    .quiz h2 {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 5vw, 58px);
+    }
+
+    .quiz-question {
+      font-size: clamp(22px, 3vw, 34px);
+      color: #68709a;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .option {
+      min-height: 140px;
+      border-radius: 28px;
+      background: #fff;
+      border: 6px solid #e2e6f5;
+      box-shadow: 0 8px 0 #cfd5e9;
+      font-size: clamp(45px, 7vw, 78px);
+    }
+
+    .option.correct {
+      border-color: var(--green);
+      background: #e8ffe9;
+      box-shadow: 0 8px 0 #55b96d;
+    }
+
+    .option.wrong {
+      border-color: var(--pink);
+      background: #ffe8ef;
+      animation: shake .35s ease;
+    }
+
+    @keyframes shake {
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .feedback {
+      min-height: 35px;
+      margin: 18px 0 0;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .nav {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 6px 0 rgba(74,111,139,.24);
+      font-size: 26px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.85);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #abc0cc;
+      transition: width .2s, background .2s;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 8px;
+      background: var(--pink);
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 700px) {
+      .slide {
+        height: 78vh;
+        min-height: 500px;
+        border-width: 7px;
+      }
+
+      .word-slide {
+        grid-template-columns: 1fr;
+        grid-template-rows: 42% 58%;
+      }
+
+      .word-panel {
+        align-items: center;
+        padding: 18px 25px 30px;
+        text-align: center;
+      }
+
+      .english-word {
+        font-size: clamp(48px, 14vw, 72px);
+      }
+
+      .meaning {
+        margin: 4px 0 12px;
+      }
+
+      .sentence {
+        margin-top: 12px;
+        padding: 10px 12px;
+      }
+
+      .picture {
+        width: 45%;
+        font-size: 80px;
+        border-width: 8px;
+      }
+
+      .option {
+        min-width: 0;
+        padding: 4px;
+        font-size: clamp(30px, 10vw, 64px);
+      }
+
+      .options {
+        gap: 8px;
+      }
+
+      .option {
+        min-height: 110px;
+        border-width: 4px;
+      }
+    }
+    .translation {
+      display: block;
+      margin-top: 4px;
+      font-size: .8em;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+
+    <section class="slide cover active" data-slide="0">
+      <div>
+        <div style="font-size:75px">🌟</div>
+        <h1>Học từ mới</h1>
+        <h2 lang="en">Let's learn 5 words!</h2>
+        <button class="start-btn" id="startBtn">Bắt đầu ▶</button>
+      </div>
+    </section>
+
+    <section class="slide word-slide" data-slide="1" style="--accent:#ff7aa8">
+      <div class="picture-panel">
+        <div class="picture">🍎</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 1</span>
+        <h2 class="english-word" lang="en">Apple</h2>
+        <p class="meaning">Quả táo</p>
+        <button class="listen-btn" data-word="Apple">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">I eat a red <b>apple</b>. 🍎</span><span class="translation">Em ăn một quả táo đỏ.</span></div>
+      </div>
+    </section>
+
+    <section class="slide word-slide" data-slide="2" style="--accent:#57c7dc">
+      <div class="picture-panel">
+        <div class="picture">📚</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 2</span>
+        <h2 class="english-word" lang="en">Book</h2>
+        <p class="meaning">Cuốn sách</p>
+        <button class="listen-btn" data-word="Book">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">This is my <b>book</b>. 📖</span><span class="translation">Đây là cuốn sách của em.</span></div>
+      </div>
+    </section>
+
+    <section class="slide word-slide" data-slide="3" style="--accent:#78cf91">
+      <div class="picture-panel">
+        <div class="picture">☀️</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 3</span>
+        <h2 class="english-word" lang="en">Sun</h2>
+        <p class="meaning">Mặt trời</p>
+        <button class="listen-btn" data-word="Sun">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">The <b>sun</b> is yellow. ☀️</span><span class="translation">Mặt trời có màu vàng.</span></div>
+      </div>
+    </section>
+
+    <section class="slide word-slide" data-slide="4" style="--accent:#9a82dc">
+      <div class="picture-panel">
+        <div class="picture">🐱</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 4</span>
+        <h2 class="english-word" lang="en">Cat</h2>
+        <p class="meaning">Con mèo</p>
+        <button class="listen-btn" data-word="Cat">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">The <b>cat</b> says meow! 🐱</span><span class="translation">Con mèo kêu meo meo!</span></div>
+      </div>
+    </section>
+
+    <section class="slide word-slide" data-slide="5" style="--accent:#f2ae42">
+      <div class="picture-panel">
+        <div class="picture">😊</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 5</span>
+        <h2 class="english-word" lang="en">Happy</h2>
+        <p class="meaning">Vui vẻ</p>
+        <button class="listen-btn" data-word="Happy">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">I am <b>happy</b> today! 😊</span><span class="translation">Hôm nay em rất vui!</span></div>
+      </div>
+    </section>
+
+    <section class="slide quiz" data-slide="6">
+      <div class="quiz-inner">
+        <h2>Mini Quiz! 🎉</h2>
+        <p class="quiz-question">Chọn hình minh họa cho từ <b lang="en">cat</b>.</p>
+        <div class="options" id="options">
+          <button class="option" data-answer="wrong" aria-label="Quả táo">🍎</button>
+          <button class="option" data-answer="right" aria-label="Con mèo">🐱</button>
+          <button class="option" data-answer="wrong" aria-label="Mặt trời">☀️</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </div>
+    </section>
+
+    <nav class="nav" id="nav">
+      <button class="nav-btn" id="prevBtn" aria-label="Trang trước">◀</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Trang tiếp">▶</button>
+    </nav>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    let current = 0;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (index === 0 ? " active" : "");
+      dots.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === current));
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => showSlide(1));
+    document.getElementById("prevBtn").addEventListener("click", () => showSlide(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => showSlide(current + 1));
+
+    document.querySelectorAll(".listen-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(button.dataset.word);
+        utterance.lang = "en-US";
+        utterance.rate = 0.75;
+        speechSynthesis.speak(utterance);
+
+        button.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
+          { duration: 400 }
+        );
+      });
+    });
+
+    document.querySelectorAll(".option").forEach(option => {
+      option.addEventListener("click", () => {
+        const feedback = document.getElementById("feedback");
+        document.querySelectorAll(".option").forEach(item => item.classList.remove("correct", "wrong"));
+
+        if (option.dataset.answer === "right") {
+          option.classList.add("correct");
+          feedback.textContent = "Great job! Bạn giỏi quá! ⭐";
+          feedback.style.color = "#4da66a";
+        } else {
+          option.classList.add("wrong");
+          feedback.textContent = "Thử lại nhé! 😊";
+          feedback.style.color = "#ef6a91";
+        }
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        showSlide(current + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+  </script>
+</body>
+</html>
