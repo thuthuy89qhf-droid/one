@@ -212,6 +212,10 @@
       color: var(--accent);
     }
 
+    .english-word.long-word {
+      font-size: clamp(34px, 6.5vw, 68px);
+    }
+
     .meaning {
       margin: 8px 0 22px;
       color: #68709a;
@@ -412,7 +416,7 @@
       <div>
         <div style="font-size:75px">🌟</div>
         <h1>Học từ mới</h1>
-        <h2 lang="en">Let's learn 5 words!</h2>
+        <h2 lang="en">Let's learn 6 words!</h2>
         <button class="start-btn" id="startBtn">Bắt đầu ▶</button>
       </div>
     </section>
@@ -482,7 +486,20 @@
       </div>
     </section>
 
-    <section class="slide quiz" data-slide="6">
+    <section class="slide word-slide" data-slide="6" style="--accent:#4679b8">
+      <div class="picture-panel">
+        <div class="picture">💻</div>
+      </div>
+      <div class="word-panel">
+        <span class="tag">Từ số 6</span>
+        <h2 class="english-word long-word" lang="en">Computer</h2>
+        <p class="meaning">Máy tính</p>
+        <button class="listen-btn" data-word="Computer">🔊 Nghe</button>
+        <div class="sentence"><span lang="en">I use a <b>computer</b> to study. 💻</span><span class="translation">Em dùng máy tính để học.</span></div>
+      </div>
+    </section>
+
+    <section class="slide quiz" data-slide="7">
       <div class="quiz-inner">
         <h2>Mini Quiz! 🎉</h2>
         <p class="quiz-question">Chọn hình minh họa cho từ <b lang="en">cat</b>.</p>
